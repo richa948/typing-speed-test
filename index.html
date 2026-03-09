@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TypeRush - Typing Speed Test</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <i class="fa-solid fa-keyboard"></i>
+        <span>TypeRush</span>
+      </div>
+
+      <div class="header-controls">
+        <div class="best-score">
+          <i class="fa-solid fa-trophy"></i>
+          <span>Best: <strong id="best-score">0</strong>WPM</span>
+        </div>
+
+        <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- Stats Bar -->
+      <div class="stats-bar">
+        <div class="stat-card">
+          <span class="stat-label">WPM</span>
+          <span class="stat-value" id="wpm">0</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Accuracy</span>
+          <span class="stat-value" id="Accuracy">100%</span>
+        </div>
+
+        <div class="stat-card-highlight">
+          <span class="stat-label">
+            <i class="fa-solid fa-clock">Time</i>
+          </span>
+          <span class="stat-value" id="Timer">60</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Errors</span>
+          <span class="stat-value" id="Errors">0</span>
+        </div>
+      </div>
+
+      <!-- Time Mode Selector -->
+      <div class="mode-selector">
+        <button class="mode-btn" data-time="15">15s</button>
+        <button class="mode-btn-active" data-time="60">60s</button>
+        <button class="mode-btn" data-time="120">120s</button>
+      </div>
+
+      <!-- Word Display Box -->
+      <div class="word-box" id="word-box">
+        <!-- Words injected by JS -->
+      </div>
+
+      <!-- Hidden Input -->
+      <input
+        type="text"
+        id="typing-input"
+        class="typing-input"
+        autocapitalize="off"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+        placeholder="Click here and start typing..."
+      />
+
+      <!-- Restart Button -->
+      <div class="action-bar">
+        <button class="button-restart" id="restart-btn">
+          <i class="fa-solid fa-rotate-right"></i>Restart
+        </button>
+      </div>
+    </main>
+
+    <!-- RESULT MODAL -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal">
+        <h2 class="modal-title">Your Results</h2>
+
+        <div class="modal-stats">
+          <div class="modal-stat">
+            <span class="modal-stat-label">WPM</span>
+            <span class="modal-stat-value" id="result-wpm">0</span>
+          </div>
+
+          <div class="modal-stat">
+            <span class="modal-stat-label">Accuracy</span>
+            <span class="modal-stat-value" id="result-accuracy">0%</span>
+          </div>
+
+          <div class="modal-stat">
+            <span class="modal-stat-label">Errors</span>
+            <span class="modal-stat-value" id="result-errors">0</span>
+          </div>
+
+          <div class="modal-stat">
+            <span class="modal-stat-label">Characters</span>
+            <span class="modal-stat-value" id="result-chars">0</span>
+          </div>
+        </div>
+
+        <!-- New Best Badge -->
+        <div class="new-best" id="new-best">
+          <i class="fa-solid fa-star">New Best Score!</i>
+        </div>
+
+        <button class="button-restart modal-restart" id="modal-restart-btn">
+          <i class="fa-solid fa-rotate-right"></i> Try Again
+        </button>
+      </div>
+    </div>
+
+       <!-- SCRIPTS -->
+    <script src="assets/words.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
